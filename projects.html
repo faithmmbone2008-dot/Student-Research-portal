@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Research Portal - Projects</title>
+</head>
+<body>
+
+  <h1>Student Research Portal</h1>
+  <nav>
+    <a href="index.html">Home</a> | 
+    <a href="submit.html">Submit Research</a> | 
+    <a href="projects.html">View Projects</a>
+  </nav>
+  <hr>
+
+  <h2>Submitted Research Projects</h2>
+  <table border="1" cellpadding="8" id="projectTable">
+    <tr>
+      <th>Student Name</th>
+      <th>Project Title</th>
+      <th>Supervisor</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <td>Faith Wanjiku</td>
+      <td>Crop Disease Detection App</td>
+      <td>Dr. Kamau</td>
+      <td>Approved</td>
+    </tr>
+    <tr>
+      <td>Brian Ochieng</td>
+      <td>Solar Microgrid System</td>
+      <td>Prof. Mutua</td>
+      <td>Pending Review</td>
+    </tr>
+  </table>
+
+  <script>
+    const saved = localStorage.getItem("latestProject");
+    if (saved) {
+      const data = JSON.parse(saved);
+      const table = document.getElementById("projectTable");
+      const row = table.insertRow(-1);
+      row.insertCell(0).innerText = data.name;
+      row.insertCell(1).innerText = data.title;
+      row.insertCell(2).innerText = data.supervisor;
+      row.insertCell(3).innerText = data.status;
+    }
+  </script>
+
+</body>
+</html>

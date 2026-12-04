@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Research Portal - Submit</title>
+</head>
+<body>
+
+  <h1>Student Research Portal</h1>
+  <nav>
+    <a href="index.html">Home</a> | 
+    <a href="submit.html">Submit Research</a> | 
+    <a href="projects.html">View Projects</a>
+  </nav>
+  <hr>
+
+  <h2>Submit Research Proposal</h2>
+  <form onsubmit="saveProject(event)">
+    <label>Student Name:</label><br>
+    <input type="text" id="studentName" required><br><br>
+
+    <label>Department:</label><br>
+    <select id="dept">
+      <option>Computer Science & IT</option>
+      <option>Engineering</option>
+      <option>Business Studies</option>
+    </select><br><br>
+
+    <label>Project Title:</label><br>
+    <input type="text" id="projectTitle" required><br><br>
+
+    <label>Project Summary:</label><br>
+    <textarea id="summary" rows="4" cols="30" required></textarea><br><br>
+
+    <button type="submit">Submit Proposal</button>
+  </form>
+
+  <script>
+    function saveProject(event) {
+      event.preventDefault();
+      const newProject = {
+        name: document.getElementById("studentName").value,
+        title: document.getElementById("projectTitle").value,
+        supervisor: "Assigned Soon",
+        status: "Pending Review"
+      };
+      localStorage.setItem("latestProject", JSON.stringify(newProject));
+      window.location.href = "projects.html";
+    }
+  </script>
+
+</body>
+</html>
